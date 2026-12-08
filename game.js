@@ -1333,24 +1333,21 @@
     state.floatingTexts = state.floatingTexts.filter(f=>f.life>0);
 
     ctx.clearRect(0,0,W,H);
-    if (state.screen === 'playing' && state.level && state.level.update){
-      // boss: adjust jump key so space is mainly attack; allow W/Up for jump
-      if (state.level.id === 10) {
-        // temporarily reinterpret jump for boss: only W/ArrowUp
-        const spaceWas = state.keys[' '];
-        // applyPhysics will see space as jump; we'll patch via flag
-        state._bossMode = true;
-      } else {
-        state._bossMode = false;
-      }
-      state.level.update(dt);
+    if (state.screen === 'playing' && state.level){
+      state._bossMode = (state.level.id === 10);
+      if (state.level.update) state.level.update(dt);
+      if (state.level.draw) state.level.draw();
     } else {
-      drawBackground();
-      ctx.save();
-      ctx.fillStyle='rgba(160,220,255,0.75)'; ctx.font='18px Segoe UI'; ctx.textAlign='center';
-      ctx.fillText('Cyber Shield: 2D Side-Scroller educațional', W/2, 52);
-      ctx.restore();
-      drawParticlesAndFloaters();
+      if (state.level && state.level.draw && state.screen !== 'menu') {
+        state.level.draw();
+      } else {
+        drawBackground();
+        ctx.save();
+        ctx.fillStyle='rgba(160,220,255,0.75)'; ctx.font='18px Segoe UI'; ctx.textAlign='center';
+        ctx.fillText('Cyber Shield: 2D Side-Scroller educațional', W/2, 52);
+        ctx.restore();
+        drawParticlesAndFloaters();
+      }
     }
 
     state.mouse._pressed = false;
