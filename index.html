@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Shield: Siguranța Online - Joc Educațional</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/parallax/3.1.0/parallax.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- Parallax background layers (parallax.js) -->
+  <div id="parallax-scene" aria-hidden="true">
+    <div class="layer" data-depth="0.05">
+      <div class="sky-glow glow-a"></div>
+      <div class="sky-glow glow-b"></div>
+    </div>
+    <div class="layer" data-depth="0.10">
+      <div class="grid-plane"></div>
+    </div>
+    <div class="layer" data-depth="0.18">
+      <div class="stars" id="dom-stars"></div>
+    </div>
+    <div class="layer" data-depth="0.30">
+      <div class="city city-far" id="city-far"></div>
+    </div>
+    <div class="layer" data-depth="0.45">
+      <div class="city city-mid" id="city-mid"></div>
+    </div>
+    <div class="layer" data-depth="0.60">
+      <div class="float-icons" id="float-icons">
+        <span class="fi" style="left:8%;top:18%">🔒</span>
+        <span class="fi" style="left:84%;top:14%">🛡️</span>
+        <span class="fi" style="left:14%;top:72%">📧</span>
+        <span class="fi" style="left:88%;top:68%">🔑</span>
+        <span class="fi" style="left:50%;top:10%">📶</span>
+        <span class="fi" style="left:72%;top:78%">💾</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="game-shell">
+    <div class="topbar">
+      <div class="brand"><span class="brand-icon">🛡️</span> Cyber Shield <span class="brand-sub">| Siguranță Online</span></div>
+      <div class="topbar-right">Mișcare: A/D sau ←/→ • Acțiune: Space / Click</div>
+    </div>
+    <div class="stage-wrap">
+      <canvas id="game" width="1100" height="680"></canvas>
+      <div class="hud" id="hud" style="display:none">
+        <div class="hudbox"><div class="label">Nivel</div><div class="value" id="hudLevel">1/10</div></div>
+        <div class="hudbox"><div class="label">Scor</div><div class="value" id="hudScore">0</div></div>
+        <div class="hudbox wide"><div class="label">Viață digitală</div><div class="bar"><span id="hudHealth" style="width:100%"></span></div></div>
+        <div class="hudbox wide"><div class="label">Obiectiv nivel</div><div class="value" id="hudObjective" style="font-size:14px;line-height:1.3;font-weight:600;color:#d8ecfb;margin-top:5px"></div></div>
+      </div>
+      <div class="overlay" id="overlay"></div>
+      <div id="message"></div>
+    </div>
+    <div class="bottombar">
+      <span>Învață: phishing • parole • 2FA • backup • actualizări • QR sigur</span>
+      <span id="levelPills" class="level-pills"></span>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
