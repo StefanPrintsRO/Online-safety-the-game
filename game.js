@@ -351,7 +351,6 @@
     document.getElementById('btnReplay').onclick = () => startLevel(0, true);
     document.getElementById('btnMenu').onclick = startMenu;
   }
-`
   // ---------- QUIZ ENGINE ----------
   function startQuiz(questions, onDoneTitle, onDoneText) {
     state.questionQueue = shuffle(questions.slice());
@@ -963,7 +962,6 @@
       }
     }
   ];
-`
   // ---------- HELPERS / DRAWING ----------
   function dist(x1,y1,x2,y2){ return Math.hypot(x1-x2,y1-y2); }
 
