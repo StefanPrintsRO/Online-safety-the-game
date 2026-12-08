@@ -342,7 +342,7 @@
 
   // ---------- SIDE SCROLLER ENGINE ----------
   const GRAV = 1800;
-  const JUMP = 760;
+  const JUMP = 980;
   const MOVE = 320;
   const FRICTION = 0.82;
 
